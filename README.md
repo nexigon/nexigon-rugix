@@ -64,6 +64,22 @@ asset, if present, instead of the bundle signature.
 and [Rugix Apps](https://docs.nexigon.dev/agent/concepts/rugix-apps)
 describe the integrations and their settings.
 
+## systemd Commands
+
+The `nexigon-systemd` recipe is deprecated. Nexigon Agent releases after 0.7
+provide its commands through their experimental systemd integration, which also
+reports the state of units, keeps units running or stopped, and reads their
+logs. Once the `nexigon-agent` recipe installs such a release, remove
+`nexigon/nexigon-systemd` from your layers and enable the integration:
+
+```toml
+[parameters."nexigon/nexigon-agent-config"]
+extra_config = """
+[integrations.systemd]
+enabled = true
+"""
+```
+
 ## Upgrading from v0.3
 
 The `nexigon-rugix-ota` and `nexigon-rugix-apps` recipes are gone. Nexigon Agent
