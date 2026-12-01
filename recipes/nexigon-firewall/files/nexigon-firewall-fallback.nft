@@ -1,0 +1,19 @@
+# Firewall without rules, applied when Nexigon Agent fails to restore the
+# firewall that it manages. It blocks every incoming connection apart from
+# replies, DHCP replies, and the ICMP messages that IPv4 and IPv6 need.
+
+table inet nexigon
+delete table inet nexigon
+
+table inet nexigon {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+        icmp type { echo-request, destination-unreachable, time-exceeded, parameter-problem } accept
+        icmpv6 type { echo-request, destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert, mld-listener-query } accept
+        udp sport 67 udp dport 68 accept
+        ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept
+    }
+}

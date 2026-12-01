@@ -1,0 +1,2 @@
+description = "apply the firewall of Nexigon Agent from early boot"
+dependencies = ["nexigon-agent"]
