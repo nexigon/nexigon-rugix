@@ -1,0 +1,11 @@
+#!/bin/sh
+#
+# Apply the firewall that Nexigon Agent manages, or block every incoming
+# connection if the agent cannot.
+
+if /usr/bin/nexigon-agent firewall restore; then
+    exit 0
+fi
+echo "Nexigon Agent cannot restore the firewall, blocking incoming connections" >&2
+nft -f /usr/share/nexigon/nexigon-firewall-fallback.nft
+exit 1

@@ -33,4 +33,28 @@ token = "${NEXIGON_TOKEN}"
 EOF
 fi
 
+case "${RECIPE_PARAM_FIREWALL}" in
+    "") ;;
+    "report" | "manage")
+        printf '\n[integrations.firewall]\nenabled = true\n' >> /etc/nexigon/agent.toml
+        if [ "${RECIPE_PARAM_FIREWALL}" = "manage" ]; then
+            echo "manage = true" >> /etc/nexigon/agent.toml
+            if [ "${RECIPE_PARAM_PROVISIONING}" = "true" ]; then
+                # Devices must be pairable before they apply their configuration.
+                cat >> /etc/nexigon/agent.toml <<EOF
+
+[integrations.firewall.initial.rules.pairing]
+description = "Pairing with Nexigon"
+protocol = "tcp"
+ports = ["6947"]
+EOF
+            fi
+        fi
+        ;;
+    *)
+        echo "[ERROR] firewall must be empty, \"report\", or \"manage\""
+        exit 1
+        ;;
+esac
+
 echo "${RECIPE_PARAM_EXTRA_CONFIG}" >> /etc/nexigon/agent.toml

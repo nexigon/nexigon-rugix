@@ -1,0 +1,17 @@
+[Unit]
+Description=Nexigon Agent firewall
+Documentation=https://docs.nexigon.dev/agent/concepts/firewall
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+Conflicts=shutdown.target
+After=local-fs.target
+RequiresMountsFor=/var/lib/nexigon
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/nexigon/nexigon-firewall-restore
+
+[Install]
+WantedBy=sysinit.target

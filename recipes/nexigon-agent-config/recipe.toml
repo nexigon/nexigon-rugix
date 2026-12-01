@@ -4,3 +4,5 @@ dependencies = []
 [parameters]
 provisioning = { default = "false" }
 extra_config = { default = "" }
+# Firewall integration of the agent: empty, "report", or "manage".
+firewall = { default = "" }

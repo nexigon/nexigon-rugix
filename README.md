@@ -80,6 +80,39 @@ enabled = true
 """
 ```
 
+## Firewall
+
+Nexigon Agent can block incoming connections unless a rule that operators set
+in Nexigon allows them. Add the `nexigon-firewall` recipe, which installs
+nftables and a service that applies the firewall during boot, and set the
+`firewall` parameter of `nexigon-agent-config` to `manage`:
+
+```toml
+recipes = [
+    # ...
+    "nexigon/nexigon-agent",
+    "nexigon/nexigon-agent-config",
+    "nexigon/nexigon-firewall",
+]
+
+[parameters."nexigon/nexigon-agent-config"]
+firewall = "manage"
+extra_config = """
+[integrations.firewall.defaults.rules.ssh]
+description = "Remote shell"
+protocol = "tcp"
+ports = ["22"]
+"""
+```
+
+The rules under `defaults` apply to every device built from the image. With
+`provisioning = "true"`, the recipe also allows the pairing port until a
+device applies its configuration. With `firewall = "report"`, the agent only
+reports the firewalls of the device, such as firewalld, and the
+`nexigon-firewall` recipe is not needed.
+[Firewall](https://docs.nexigon.dev/agent/next/concepts/firewall) describes the
+integration.
+
 ## Upgrading from v0.3
 
 The `nexigon-rugix-ota` and `nexigon-rugix-apps` recipes are gone. Nexigon Agent
